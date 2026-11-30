@@ -55,13 +55,13 @@
     "payload": ">=3.0.0 <4"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "payload": "^3.92.0",
+    "@types/node": "^22.20.7",
+    "payload": "^3.94.2",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0",
-    "@payloadcms/db-sqlite": "^3.92.0",
-    "eslint": "^10.13.0",
-    "typescript-eslint": "^8.72.0"
+    "@payloadcms/db-sqlite": "^3.94.2",
+    "eslint": "^10.16.0",
+    "typescript-eslint": "^8.74.0"
   },
   "engines": {
     "node": ">=20.9.0"
