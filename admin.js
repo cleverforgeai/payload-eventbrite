@@ -13,13 +13,23 @@ const buttonStyle = {
   padding: '8px 10px',
 }
 
+const buttonLoadingStyle = {
+  ...buttonStyle,
+  cursor: 'not-allowed',
+  opacity: 0.6,
+}
+
 export function EventbriteEventActions({ inboundAllowed = true, outboundAllowed = true }) {
   const { id } = useDocumentInfo()
-  const [state, setState] = useState({})
+  const [loading, setLoading] = useState(null)
+  const [status, setStatus] = useState(null)
 
-  const run = async (action, method = 'POST') => {
-    if (!id || state.loading) return
-    setState({ loading: true })
+  const run = async (action, method = 'POST', confirmMessage) => {
+    if (!id || loading) return
+    if (confirmMessage && typeof window !== 'undefined' && !window.confirm(confirmMessage)) return
+
+    setLoading(action)
+    setStatus(null)
     try {
       const response = await fetch(`/api/eventbrite/${action}/${id}`, {
         method,
@@ -35,68 +45,62 @@ export function EventbriteEventActions({ inboundAllowed = true, outboundAllowed 
           ? body?.ready ? 'Event is ready to publish.' : `Missing: ${(body?.missing || []).join(', ')}`
           : `Eventbrite ${action} completed.`
       )
-      setState({ message })
+      setStatus({ type: 'success', text: message })
     } catch (error) {
-      setState({ error: error instanceof Error ? error.message : String(error) })
+      setStatus({ type: 'error', text: error instanceof Error ? error.message : String(error) })
+    } finally {
+      setLoading(null)
     }
   }
 
   if (!id) return null
 
-  const buttons = []
-
-  if (inboundAllowed) {
-    buttons.push(createElement('button', {
-      key: 'sync',
-      type: 'button',
-      disabled: state.loading,
-      style: buttonStyle,
-      onClick: () => void run('sync'),
-    }, 'Sync Now'))
-  }
-
-  if (outboundAllowed) {
-    buttons.push(
-      createElement('button', {
-        key: 'push',
+  const renderButton = (key, label, action, method = 'POST', confirmMessage) =>
+    createElement(
+      'button',
+      {
+        key,
         type: 'button',
-        disabled: state.loading,
-        style: buttonStyle,
-        onClick: () => void run('push'),
-      }, 'Push to Eventbrite'),
-      createElement('button', {
-        key: 'readiness',
-        type: 'button',
-        disabled: state.loading,
-        style: buttonStyle,
-        onClick: () => void run('readiness', 'GET'),
-      }, 'Check Readiness'),
-      createElement('button', {
-        key: 'publish',
-        type: 'button',
-        disabled: state.loading,
-        style: buttonStyle,
-        onClick: () => void run('publish'),
-      }, 'Publish'),
-      createElement('button', {
-        key: 'unpublish',
-        type: 'button',
-        disabled: state.loading,
-        style: buttonStyle,
-        onClick: () => void run('unpublish'),
-      }, 'Unpublish'),
+        disabled: Boolean(loading),
+        style: loading ? buttonLoadingStyle : buttonStyle,
+        onClick: () => void run(action, method, confirmMessage),
+      },
+      loading === key ? `${label}…` : label,
     )
+
+  const buttons = []
+  if (inboundAllowed) {
+    buttons.push(renderButton('sync', 'Sync Now', 'sync'))
+  }
+  if (outboundAllowed) {
+    buttons.push(renderButton('push', 'Push to Eventbrite', 'push'))
+    buttons.push(renderButton('readiness', 'Check Readiness', 'readiness', 'GET'))
+    buttons.push(renderButton('publish', 'Publish', 'publish'))
+    buttons.push(renderButton(
+      'unpublish',
+      'Unpublish',
+      'unpublish',
+      'POST',
+      'Unpublish this event on Eventbrite? The public listing will be taken offline.',
+    ))
   }
 
   return createElement(
     'div',
     { style: { display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' } },
     ...buttons,
-    state.error
-      ? createElement('span', { style: { color: 'var(--theme-error-500)', fontSize: '12px' } }, state.error)
-      : null,
-    state.message
-      ? createElement('span', { style: { color: 'var(--theme-success-500)', fontSize: '12px' } }, state.message)
+    status
+      ? createElement(
+          'span',
+          {
+            role: status.type === 'error' ? 'alert' : 'status',
+            style: {
+              color: status.type === 'error' ? 'var(--theme-error-500)' : 'var(--theme-success-500)',
+              fontSize: '12px',
+            },
+          },
+          status.text,
+        )
       : null,
   )
 }
