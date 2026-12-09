@@ -34,6 +34,12 @@ The documented Core feature scope required before stable v1 is complete. The pac
 npm install @cleverforge/payload-eventbrite
 ```
 
+## Requirements
+
+- Node.js `>= 20.9.0`
+- Payload CMS `3.x`
+- The Admin event controls (`@cleverforge/payload-eventbrite/admin`) use React and `@payloadcms/ui`, both provided by Payload's Admin Panel.
+
 ## Configure
 
 ```ts
@@ -159,7 +165,7 @@ Eventbrite publication requires a sufficiently complete event. Core supports the
 
 The publish endpoint re-fetches the Eventbrite event and ticket classes before publishing and returns a clear readiness error when description, organizer, or tickets are missing.
 
-On Payload versions that support the document `beforeDocumentControls` slot, the event Edit View also shows **Sync Now**, **Push to Eventbrite**, **Check Readiness**, **Publish**, and **Unpublish** controls. Core API endpoints remain compatible with the package's Payload 3.0 minimum even when that older Admin slot is unavailable.
+On Payload versions that support the document `beforeDocumentControls` slot, the event Edit View also shows **Sync Now**, **Push to Eventbrite**, **Check Readiness**, **Publish**, and **Unpublish** controls. Unpublish asks for confirmation before taking the public listing offline, and each control reports its own loading and success/error state. Core API endpoints remain compatible with the package's Payload 3.0 minimum even when that older Admin slot is unavailable.
 
 ## Routes
 
