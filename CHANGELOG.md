@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Declare `react`, `react-dom`, and `@payloadcms/ui` as peer dependencies for the Admin event controls component.
+- Improve Admin event controls UX: per-action loading state, Unpublish confirmation, and accessible status/alert messaging.
+- Document Node.js, Payload, and peer React requirements in the README.
+
 ## 0.5.0-beta.1 - 2026-10-07
 
 - Accept Eventbrite's documented webhook payload shape when `config.action` is omitted and infer a safe generic action from the validated `api_url` resource family.
