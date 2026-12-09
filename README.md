@@ -38,7 +38,7 @@ npm install @cleverforge/payload-eventbrite
 
 - Node.js `>= 20.9.0`
 - Payload CMS `3.x`
-- The Admin event controls (`@cleverforge/payload-eventbrite/admin`) use React and `@payloadcms/ui`. Both are provided by Payload's Admin Panel and declared as peer dependencies.
+- The Admin event controls (`@cleverforge/payload-eventbrite/admin`) use React and `@payloadcms/ui`, both provided by Payload's Admin Panel.
 
 ## Configure
 
