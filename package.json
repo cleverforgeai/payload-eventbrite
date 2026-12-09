@@ -52,15 +52,7 @@
   },
   "homepage": "https://github.com/CleverForgeAi/payload-eventbrite#readme",
   "peerDependencies": {
-    "@payloadcms/ui": ">=3.0.0 <4",
-    "payload": ">=3.0.0 <4",
-    "react": ">=18.3.0",
-    "react-dom": ">=18.3.0"
-  },
-  "peerDependenciesMeta": {
-    "@payloadcms/ui": {
-      "optional": true
-    }
+    "payload": ">=3.0.0 <4"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
