@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 - 2026-12-21
 
+- First stable release of the standalone Payload CMS Eventbrite plugin.
 - Improve Admin event controls UX: per-action loading state, Unpublish confirmation, and accessible status/alert messaging.
 - Document Node.js, Payload, and Admin Panel (React) requirements in the README.
+- Update development dependencies to Payload 3.97 (includes critical security fixes) and latest tooling.
 
 ## 0.5.0-beta.1 - 2026-10-07
 

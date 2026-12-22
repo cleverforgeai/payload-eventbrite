@@ -4,7 +4,7 @@ Standalone open-source Eventbrite integration for Payload CMS. It does **not** d
 
 ## Release status
 
-The documented Core feature scope required before stable v1 is complete. The package remains on the beta release line until the live Eventbrite smoke/write acceptance workflows and the runtime validation in `RELEASE.md` pass. Stable publication is handled by a separate guarded workflow so a prerelease cannot be accidentally published under npm `latest`.
+Version `1.0.0` is the first stable release. The documented Core feature scope is complete. Publication to npm `latest` is gated by the live Eventbrite smoke/write acceptance workflows and the runtime validation described in `RELEASE.md`; the guarded stable-publish workflow enforces this so a prerelease cannot be published under `latest`.
 
 ## Core capabilities
 
